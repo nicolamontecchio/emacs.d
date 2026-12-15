@@ -1,0 +1,5 @@
+macos-option-as-alt = true
+font-family = Atkinson Hyperlegible Mono
+keybind = ctrl+m=text:\x0d
+keybind = ctrl+alt+i=text:\x1b\x09
+keybind = ctrl+alt+/=text:\x1b[47;7u
