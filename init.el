@@ -438,7 +438,13 @@ corresponding to the position of point."
              "master" "tsx/src")))
 
 ;; Ask to install missing grammars on demand
-(setq treesit-auto-install-grammar 'ask)
+(when (treesit-available-p)
+  (dolist (lang '(astro css html typescript tsx))
+    (unless (treesit-language-available-p lang)
+      (condition-case err
+          (treesit-install-language-grammar lang)
+        (error (message "Failed to install %s grammar: %s"
+                        lang (error-message-string err)))))))
 
 ;; non-essential global modes: enable right after the first frame is up
 (run-with-idle-timer
