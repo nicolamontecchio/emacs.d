@@ -26,7 +26,10 @@
   (load bootstrap-file nil 'nomessage))
 
 
+(require 'treesit)
+
 ;; packages - all installed automatically on first loading
+(straight-use-package 'astro-ts-mode)
 (straight-use-package 'avy)
 (straight-use-package 'bm)
 (straight-use-package 'cmake-mode)
@@ -424,12 +427,24 @@ corresponding to the position of point."
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (load custom-file t t)
 
+;; Tree-sitter grammar configuration
+(setq treesit-language-source-alist
+      '((astro "https://github.com/virchau13/tree-sitter-astro")
+        (css "https://github.com/tree-sitter/tree-sitter-css")
+        (html "https://github.com/tree-sitter/tree-sitter-html")
+        (typescript "https://github.com/tree-sitter/tree-sitter-typescript"
+                    "master" "typescript/src")
+        (tsx "https://github.com/tree-sitter/tree-sitter-typescript"
+             "master" "tsx/src")))
+
+;; Ask to install missing grammars on demand
+(setq treesit-auto-install-grammar 'ask)
 
 ;; non-essential global modes: enable right after the first frame is up
 (run-with-idle-timer
  0.5 nil
  (lambda ()
-   (global-auto-revert-mode 1)                          ;; automatically reload files when changed
+   (global-auto-revert-mode 1) ;; automatically reload files when changed
    (display-time-mode 1)))
 
 ;; macOS: apps launched from the shell (e.g. `emacs &`) open without
