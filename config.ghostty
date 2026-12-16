@@ -1,4 +1,4 @@
-macos-option-as-alt = true
+macos-option-as-alt = left
 font-family = Atkinson Hyperlegible Mono
 keybind = ctrl+m=text:\x0d
 keybind = ctrl+alt+i=text:\x1b\x09
